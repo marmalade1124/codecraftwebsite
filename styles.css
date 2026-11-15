@@ -16,7 +16,8 @@ button:disabled{cursor:default}
 button{border:0}
 img{max-width:100%;display:block}
 ul{list-style:none;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
+/* ScrollTrigger must measure against immediate scroll position changes. */
+html{scroll-padding-top:110px}
 main{overflow:clip}
 section,aside{scroll-margin-top:110px}
 [hidden]{display:none!important}
@@ -45,7 +46,13 @@ section,aside{scroll-margin-top:110px}
 .field-light{position:absolute;inset:0;background:radial-gradient(ellipse at 53% 34%,white,#e5e5e5 50%,#bbb);opacity:0}
 .field-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");opacity:.2}
 .arrival-mask{position:fixed;inset:0;z-index:4000;pointer-events:none;display:none}
-.arrival-ready .arrival-mask{display:block;animation:arrival-hide 1.4s forwards}
+@media(prefers-reduced-motion:no-preference){
+  .arrival-ready .arrival-mask{display:block;animation:arrival-hide 1.4s forwards}
+  .arrival-ready .studio-intro{--arrival-travel:18px;animation:studio-arrive .8s var(--ease-out) .45s backwards}
+  .arrival-ready .studio-offer{--arrival-travel:12px;animation:studio-arrive .6s var(--ease-out) .6s backwards}
+  .arrival-ready .studio-wordmark{--arrival-travel:30%;animation:studio-arrive 1.2s var(--ease-out) .2s backwards}
+}
+@keyframes studio-arrive{from{opacity:0;transform:translateY(var(--arrival-travel))}}
 .arrival-mask span{position:absolute;left:0;right:0;height:50%;background:#111;animation:shutter-open 1.2s var(--ease-out) both}
 .arrival-mask span:first-child{top:0;transform-origin:top}
 .arrival-mask span:last-child{bottom:0;transform-origin:bottom}
@@ -493,7 +500,6 @@ details[open]>summary>span{transform:rotate(180deg)}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}
 *,*::before,*::after{animation:none!important;transition:none!important}
-.arrival-mask{display:none!important}
 .sculpture-ring{opacity:.5}
 }
 

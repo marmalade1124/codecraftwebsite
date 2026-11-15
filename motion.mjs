@@ -1,7 +1,7 @@
 /** Scroll scenes derived from the reference process and portfolio passages. */
 export function initMotion(initialPaused) {
   const gsap=window.gsap, ScrollTrigger=window.ScrollTrigger;
-  let paused=initialPaused, context, entered=false;
+  let paused=initialPaused, context;
   const root=document.documentElement;
   const canvas=document.getElementById('road-canvas');
   const ctx=canvas.getContext('2d');
@@ -33,14 +33,6 @@ export function initMotion(initialPaused) {
     gsap.registerPlugin(ScrollTrigger);
     root.classList.add('motion-ready');
     context=gsap.context(()=>{
-      if(!entered) {
-        root.classList.add('arrival-ready');
-        setTimeout(()=>root.classList.remove('arrival-ready'),1500);
-        gsap.from('.studio-intro',{opacity:0,y:18,duration:.8,delay:.45,ease:'power3.out'});
-        gsap.from('.studio-offer',{opacity:0,y:12,duration:.6,delay:.6,ease:'power3.out'});
-        gsap.from('.studio-wordmark',{opacity:0,yPercent:30,duration:1.2,delay:.2,ease:'expo.out'});
-        entered=true;
-      }
       gsap.to('.sphere-stage',{yPercent:18,opacity:.4,ease:'none',scrollTrigger:{trigger:'.studio-hero',start:'top top',end:'bottom top',scrub:true}});
       document.querySelectorAll('.benefit-art').forEach(art=>{
         if(!art.children.length) for(let i=0;i<20;i++){const bar=document.createElement('span');bar.style.setProperty('--i',i);art.append(bar);}
