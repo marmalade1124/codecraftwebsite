@@ -16,7 +16,7 @@ const services = [...html.matchAll(/data-service="([^"]+)"/g)].map(match => matc
 assert.equal(services.length, 5);
 for (const service of services) assert(js.includes(`'${service}': {`), `No details for ${service}`);
 for (const [, image] of js.matchAll(/image: '([^']+)'/g)) assert(existsSync(resolve(root, image)), `Missing service image ${image}`);
-const quotes = [...html.matchAll(/href="(https:\/\/codecraftmanagement[^\"]+)"/g)];
+const quotes = [...html.matchAll(/href="(https:\/\/[^"\/]+\/inquiry\?[^"]+)"/g)];
 assert(quotes.length >= 4, 'Keep quote actions available throughout the page');
-for (const [, url] of quotes) assert.equal(url, 'https://codecraftmanagement.vercel.app/inquiry?source=CC-10');
+for (const [, url] of quotes) assert.equal(url, 'https://codecraft-workspace.vercel.app/inquiry?source=CC-10');
 console.log('PASS: unique IDs, heading, section anchors, local assets, 5 service mappings, quote destinations');
