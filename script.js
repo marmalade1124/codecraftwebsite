@@ -1,4 +1,4 @@
-import {buildProjectBrief} from './project.mjs';
+import {buildInquiryUrl} from './project.mjs?v=22';
 import {initMotion} from './motion.mjs?v=21';
 /** Code&Craft: navigation, service details, and project carousel. */
 document.addEventListener('DOMContentLoaded', () => {
@@ -181,8 +181,8 @@ document.addEventListener('DOMContentLoaded', () => {
   sceneMotion = initMotion(paused);
   const planInputs = [...document.querySelectorAll('input[name="project-plan"]')];
   const addonInputs = [...document.querySelectorAll('input[name="addon"]')];
-  const briefForm = document.getElementById('brief-form');
-  const briefResult = document.getElementById('brief-result');
+  const inquiryLink = document.getElementById('continue-inquiry');
+  const inquiryUrl = inquiryLink.getAttribute('href');
   function selectedScope() {
     return {plan: planInputs.find(input => input.checked), extras: addonInputs.filter(input => input.checked).map(input => input.dataset.title)};
   }
@@ -196,29 +196,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const label = document.createElement('span'); label.textContent = extras.length ? 'Requested' : 'Optional'; li.append(label); return li;
     }));
     planInputs.forEach(input => { input.closest('.plan-card').classList.toggle('selected',input.checked); });
-    briefResult.hidden = true;
+    const extraKeys = addonInputs.filter(input => input.checked).map(input => input.value);
+    inquiryLink.href = buildInquiryUrl(inquiryUrl, plan.value, extraKeys);
   }
   [...planInputs,...addonInputs].forEach(input => input.addEventListener('change',updateSummary));
   updateSummary();
-  briefForm.addEventListener('input', event => { briefResult.hidden = true; event.target.setCustomValidity?.(''); });
-  briefForm.addEventListener('submit', event => {
-    event.preventDefault();
-    const values = Object.fromEntries(new FormData(briefForm));
-    briefForm.elements.name.setCustomValidity(values.name.trim() ? '' : 'Please enter your name.');
-    briefForm.elements.message.setCustomValidity(values.message.trim().length >= 10 ? '' : 'Please describe your project in at least 10 characters.');
-    if (!briefForm.reportValidity()) return;
-    const {plan, extras} = selectedScope();
-    document.getElementById('prepared-brief').value = buildProjectBrief(values,plan.dataset.title,extras);
-    briefResult.hidden = false;
-    document.getElementById('brief-status').textContent = 'Copy this brief, then paste it into the project inquiry form.';
-    briefResult.scrollIntoView({behavior:reducedMotion.matches?'instant':'smooth',block:'center'});
-    if (window.ScrollTrigger) ScrollTrigger.refresh();
-  });
-  document.getElementById('copy-brief').addEventListener('click', async () => {
-    const brief = document.getElementById('prepared-brief');
-    try { await navigator.clipboard.writeText(brief.value); document.getElementById('brief-status').textContent = 'Brief copied. Open the project inquiry and paste it into the message field.'; }
-    catch { brief.focus(); brief.select(); document.getElementById('brief-status').textContent = 'Select and copy the brief above, then paste it into the project inquiry.'; }
-  });
   document.getElementById('email-form').addEventListener('submit',event => {
     event.preventDefault(); const form=event.currentTarget;
     if (!form.reportValidity()) return;

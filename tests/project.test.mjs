@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict';
-import {buildProjectBrief} from '../project.mjs';
-const data={name:'  Sam Rivera ',email:'sam@example.com',company:'',message:' Build an accessible booking website. '};
-const plain=buildProjectBrief(data,'Software & Web',[]);
-assert(plain.includes('Name: Sam Rivera'));
-assert(plain.includes('Extras: None selected'));
-assert(!plain.includes('Company:'));
-assert(plain.endsWith('Build an accessible booking website.'));
-const selected=buildProjectBrief({...data,company:'Studio'},'Hardware & Prototyping',['Physical prototype','Ongoing support']);
-assert(selected.includes('Company: Studio'));
-assert(selected.includes('Extras: Physical prototype, Ongoing support'));
-assert(selected.includes('Starting point: Hardware & Prototyping'));
-console.log('PASS: project brief preserves selected scope and contact details without implying payment or submission');
+import { buildInquiryUrl } from '../project.mjs';
+
+const base = 'https://codecraft-workspace.vercel.app/inquiry?source=CC-10';
+const url = new URL(buildInquiryUrl(base, 'software', ['prototype', 'support']));
+assert.equal(url.origin + url.pathname, 'https://codecraft-workspace.vercel.app/inquiry');
+assert.equal(url.searchParams.get('source'), 'CC-10');
+assert.equal(url.searchParams.get('project'), 'software');
+assert.deepEqual(url.searchParams.getAll('extra'), ['prototype', 'support']);
+assert.deepEqual([...new URL(buildInquiryUrl(base, 'design', [])).searchParams.keys()], ['source', 'project']);
+console.log('PASS: inquiry handoff carries source, project and selected extras');
