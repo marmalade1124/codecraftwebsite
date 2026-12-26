@@ -1,5 +1,5 @@
 import {buildInquiryUrl} from './project.mjs?v=22';
-import {initMotion} from './motion.mjs?v=21';
+import {initMotion} from './motion.mjs?v=23';
 /** Code&Craft: navigation, service details, and project carousel. */
 document.addEventListener('DOMContentLoaded', () => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -74,7 +74,7 @@ export function initMotion(initialPaused) {
       workTimeline.to('.work-title',{opacity:0,y:-30,duration:1},18.5);
       workTimeline.to({}, {duration:.8});
       ScrollTrigger.create({trigger:'.light-region',start:'top top',onEnter:()=>document.body.classList.add('light-nav'),onLeaveBack:()=>document.body.classList.remove('light-nav')});
-      document.querySelectorAll('.config-heading,.faq-group,.addon-card,.plan-card,.footer-statement').forEach(element=>{
+      document.querySelectorAll('.projects-heading,.projects-group h3,.showcase-card,.projects-next,.config-heading,.faq-group,.addon-card,.plan-card,.footer-statement').forEach(element=>{
         gsap.from(element,{opacity:0,y:25,duration:.7,ease:'power3.out',scrollTrigger:{trigger:element,start:'top 94%',once:true}});
       });
       gsap.to('.work-halo',{xPercent:12,yPercent:8,duration:14,yoyo:true,repeat:-1,ease:'sine.inOut'});
