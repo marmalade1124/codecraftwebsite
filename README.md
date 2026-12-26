@@ -43,3 +43,8 @@ No production deployment was performed. A static deployment package is prepared 
 ## Netlify deployment
 
 `npm run build` prepares `dist/` and verifies runtime assets. `netlify.toml` tells Netlify to run that command and publish only `dist/`. Tests, project graphs and study artifacts remain outside the published site.
+
+
+### Project showcase
+
+The Projects section links to Hitoshii, The Collegium, Lapcat and PiColor 3.14, followed by Forge, Finly, Cove and Sariel at demo.cheru.site. The eight WebP images in assets/projects are actual browser captures of their linked public pages. Demos are labeled as using sample data. Images load lazily with reserved dimensions. Update a capture when its linked site changes.

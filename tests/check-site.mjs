@@ -9,7 +9,7 @@ const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'Duplicate IDs break anchors and dialog labels');
 assert.equal((html.match(/<h1\b/g) || []).length, 1, 'One primary page heading');
 for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(anchor), `Missing anchor ${anchor}`);
-for (const [, asset] of html.matchAll(/(?:src|href)="([^"#:]+\.(?:png|jpg|svg|css|js)(?:\?[^" ]*)?)"/g)) {
+for (const [, asset] of html.matchAll(/(?:src|href)="([^"#:]+\.(?:png|jpg|webp|svg|css|js)(?:\?[^" ]*)?)"/g)) {
   if (!asset.startsWith('http')) assert(existsSync(resolve(root, asset.split('?')[0])), `Missing asset ${asset}`);
 }
 const services = [...html.matchAll(/data-service="([^"]+)"/g)].map(match => match[1]);
